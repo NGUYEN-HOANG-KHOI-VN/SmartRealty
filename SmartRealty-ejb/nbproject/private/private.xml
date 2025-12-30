@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/conf/MANIFEST.MF</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/conf/persistence.xml</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/ProjectImagesFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/NewsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/ContactsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/WikiFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/ProjectsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/ReviewsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/UsersFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/FeaturesFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/PropertyAdsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/FeedbacksFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/AdPackagesFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/LocationsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/ReportsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/CategoriesFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/PropertyImagesFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/NotificationsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/PropertiesFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/PostsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/PostLikesFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/AdvertisementsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/ContactRepliesFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/PropertyCommentsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/AbstractFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/RolePricesFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/PostCommentsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Session/TransactionsFacade.java</file>
+            <file>file:/D:/Group4_SmartRealty/SmartRealty/SmartRealty-ejb/src/java/Entities/Users.java</file>
+        </group>
+    </open-files>
+</project-private>

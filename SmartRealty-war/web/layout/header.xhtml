@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <style>
+        :root {
+            --primary-blue: #3b82f6;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-glass: rgba(255, 255, 255, 0.9);
+            --profile-green: #10b981; /* Màu xanh lục cho Profile */
+        }
+
+        .header-wrapper {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        /* Logo Style */
+        .logo-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            background: var(--primary-blue);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Giảm gap một chút để cân đối nhiều nút */
+        }
+
+        .welcome-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Buttons Style */
+        .btn-nav {
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Nút Đăng nhập */
+        .btn-login {
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+        }
+        .btn-login:hover {
+            background-color: #dbeafe;
+        }
+
+        /* Nút Dashboard (Trang quản lý) */
+        .btn-dashboard {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+        .btn-dashboard:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(59, 130, 246, 0.35);
+        }
+
+        /* Nút Profile (Hồ sơ cá nhân) - THÊM MỚI */
+        .btn-profile {
+            background-color: #ecfdf5;
+            color: var(--profile-green);
+        }
+        .btn-profile:hover {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+
+        /* Nút Đăng xuất */
+        .btn-logout {
+            color: #ef4444;
+            background: #fef2f2;
+            padding: 8px 12px; /* Gọn hơn cho nút cuối */
+        }
+        .btn-logout:hover {
+            background: #fee2e2;
+        }
+
+        .divider {
+            width: 1px;
+            height: 24px;
+            background: #e2e8f0;
+            margin: 0 4px;
+        }
+    </style>
+
+    <div class="header-wrapper">
+        <h:form>
+            <div class="header-container">
+                <h:link outcome="/index.xhtml" styleClass="logo-brand">
+                    <div class="logo-icon">
+                        <i class="bi bi-house-heart-fill"></i>
+                    </div>
+                    <span>SmartRealty</span>
+                </h:link>
+
+                <div class="user-menu">
+                    <h:link outcome="/login" styleClass="btn-nav btn-login" rendered="#{userBean.currentUser == null}">
+                        <i class="bi bi-person-fill"></i> Đăng nhập
+                    </h:link>
+<!--                    <h:link outcome="/register_user" styleClass="btn-nav btn-login" rendered="#{userBean.currentUser == null}">
+                        <i class="bi bi-person-fill"></i> Đăng ký
+                    </h:link>-->
+                    <ui:fragment rendered="#{userBean.currentUser != null}">
+                        <span class="welcome-text d-none d-md-inline">
+                            Xin chào, <strong style="color: var(--text-main)">#{userBean.currentUser.fullName}</strong>
+                        </span>
+
+                        <div class="divider"></div>
+
+                        <h:link outcome="/Information.xhtml" styleClass="btn-nav btn-profile" title="Hồ sơ của tôi">
+                            <i class="bi bi-person-circle"></i> 
+                            <span>Hồ sơ</span>
+                        </h:link>
+
+                        <h:commandLink action="#{userBean.goToDashboard}" 
+                                       styleClass="btn-nav btn-dashboard" 
+                                       rendered="#{userBean.managerRole}">
+                            <i class="bi bi-grid-1x2-fill"></i> 
+                            <span>Quản lý</span>
+                        </h:commandLink>
+
+                        <h:commandLink action="#{userBean.logout}" 
+                                       styleClass="btn-nav btn-logout" 
+                                       onclick="return confirm('Bạn có chắc chắn muốn đăng xuất?');">
+                            <i class="bi bi-box-arrow-right"></i>
+                        </h:commandLink>
+                    </ui:fragment>
+                </div>
+            </div>
+        </h:form>
+    </div>
+</ui:composition>

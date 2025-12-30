@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://xmlns.jcp.org/jsf/passthrough">
+    <h:head>
+        <title>SmartRealty - Admin Dashboard</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"/>
+        <style>
+            :root {
+                --primary-blue: #3b82f6;
+                --bg-light: #f8fafc;
+                --text-dark: #1e293b;
+            }
+            body { background-color: var(--bg-light); font-family: 'Segoe UI', sans-serif; color: var(--text-dark); }
+            
+            /* Sidebar gọn gàng */
+            .sidebar {
+                width: 240px;
+                height: 100vh;
+                position: fixed;
+                background: white;
+                border-right: 1px solid #e2e8f0;
+                padding: 1.5rem 0;
+            }
+            .sidebar-brand { padding: 0 1.5rem 2rem; display: flex; align-items: center; gap: 10px; }
+            .sidebar-link {
+                padding: 0.75rem 1.5rem;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                color: #64748b;
+                text-decoration: none;
+                font-weight: 500;
+                transition: 0.2s;
+            }
+            .sidebar-link:hover, .sidebar-link.active {
+                background-color: #eff6ff;
+                color: var(--primary-blue);
+            }
+
+            /* Main Area */
+            .main-content { margin-left: 240px; padding: 2rem; }
+            
+            /* Top Navigation Bar */
+            .top-nav {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 2.5rem;
+            }
+
+            /* Stats Card theo ảnh */
+            .stat-card {
+                background: white;
+                border: 1px solid #e2e8f0;
+                border-radius: 16px;
+                padding: 1.5rem;
+                height: 100%;
+            }
+            .stat-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                margin-bottom: 1rem;
+            }
+
+            /* Project Item */
+            .project-item {
+                background: white;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                padding: 1.25rem;
+                margin-bottom: 1rem;
+            }
+            .progress { height: 8px; border-radius: 4px; background-color: #f1f5f9; }
+            .btn-primary-custom { background-color: var(--primary-blue); border: none; padding: 8px 20px; border-radius: 8px; font-weight: 500; }
+            
+            .badge-status {
+                background-color: #ffedd5;
+                color: #9a3412;
+                font-size: 0.7rem;
+                padding: 4px 10px;
+                border-radius: 20px;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <div class="bg-primary text-white rounded p-1"><i class="bi bi-house-fill"></i></div>
+                <h5 class="mb-0 fw-bold">SmartRealty</h5>
+            </div>
+            <nav>
+                <div class="px-4 text-muted small fw-bold mb-2">Admin Menu</div>
+                <a href="#" class="sidebar-link"><i class="bi bi-grid"></i> Dashboard</a>
+                <a href="#" class="sidebar-link active"><i class="bi bi-stack"></i> Projects</a>
+                <a href="#" class="sidebar-link"><i class="bi bi-bar-chart"></i> Analytics</a>
+                <a href="#" class="sidebar-link"><i class="bi bi-wallet2"></i> Wallet</a>
+                <a href="#" class="sidebar-link"><i class="bi bi-gear"></i> Settings</a>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <div class="top-nav">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-light border rounded-circle p-2 text-muted fw-bold">GT</div>
+                    <div>
+                        <h4 class="mb-0 fw-bold">Good morning, Global Tower Corporation</h4>
+                        <small class="text-muted">Welcome back to your enterprise dashboard</small>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 align-items-center">
+                    <div class="border rounded px-3 py-2 bg-white small">
+                        <i class="bi bi-wallet2 me-2"></i> Wallet: <strong>$150,000</strong>
+                    </div>
+                    <button class="btn btn-primary btn-primary-custom"><i class="bi bi-plus-lg me-1"></i> New Project</button>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small fw-semibold">Total Projects</span>
+                            <div class="stat-icon bg-primary bg-opacity-10 text-primary mb-0"><i class="bi bi-building"></i></div>
+                        </div>
+                        <h2 class="fw-bold mt-2">4</h2>
+                        <a href="#" class="text-muted small text-decoration-none">View details →</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small fw-semibold">Upcoming Projects</span>
+                            <div class="stat-icon bg-warning bg-opacity-10 text-warning mb-0"><i class="bi bi-clock"></i></div>
+                        </div>
+                        <h2 class="fw-bold mt-2">1</h2>
+                        <a href="#" class="text-muted small text-decoration-none">View details →</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small fw-semibold">Active Listings</span>
+                            <div class="stat-icon bg-success bg-opacity-10 text-success mb-0"><i class="bi bi-house-check"></i></div>
+                        </div>
+                        <h2 class="fw-bold mt-2">50</h2>
+                        <a href="#" class="text-muted small text-decoration-none">View details →</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small fw-semibold">Total Area Developed</span>
+                            <div class="stat-icon bg-purple bg-opacity-10 text-primary mb-0"><i class="bi bi-arrows-fullscreen"></i></div>
+                        </div>
+                        <h2 class="fw-bold mt-2">250K m²</h2>
+                        <a href="#" class="text-muted small text-decoration-none">View details →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Recent Projects</h5>
+                <button class="btn btn-sm border bg-white">View All <i class="bi bi-arrow-right"></i></button>
+            </div>
+
+            <div class="project-item">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h6 class="fw-bold mb-1">Skyline Tower Complex</h6>
+                        <small class="text-muted"><i class="bi bi-geo-alt me-1"></i> Ho Chi Minh City, District 1</small>
+                    </div>
+                    <span class="badge-status">Under Construction</span>
+                </div>
+                <div class="d-flex justify-content-between small mb-1">
+                    <span>Progress</span>
+                    <strong>65%</strong>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 65%"></div>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h6 class="fw-bold mb-1">Green Valley Residences</h6>
+                        <small class="text-muted"><i class="bi bi-geo-alt me-1"></i> Hanoi, Ba Dinh District</small>
+                    </div>
+                    <span class="badge bg-light text-primary rounded-pill fw-normal" style="font-size: 0.7rem">Planning</span>
+                </div>
+                <div class="d-flex justify-content-between small mb-1">
+                    <span>Progress</span>
+                    <strong>25%</strong>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar bg-info" style="width: 25%"></div>
+                </div>
+            </div>
+
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </h:body>
+</html>

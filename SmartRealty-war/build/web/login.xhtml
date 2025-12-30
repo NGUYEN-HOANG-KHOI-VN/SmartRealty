@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://xmlns.jcp.org/jsf/passthrough">
+
+<h:head>
+    <title>Đăng Nhập - SmartRealty</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"/>
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-light: #eff6ff;
+            --primary-hover: #1d4ed8;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+        }
+
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .login-card {
+            background: white;
+            padding: 45px;
+            border-radius: 28px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            width: 100%;
+            max-width: 500px; /* Tăng độ rộng để phần Role Grid thoải mái hơn */
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-header h2 {
+            font-weight: 800;
+            color: var(--text-dark);
+            font-size: 1.75rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Form styling */
+        .input-group-custom {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #475569;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-with-icon {
+            display: flex;
+        }
+
+        .input-addon {
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            background-color: #f1f5f9;
+            border: 1px solid var(--border-color);
+            border-right: none;
+            border-radius: 12px 0 0 12px;
+            color: #64748b;
+        }
+
+        .input-style {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+
+        .input-style:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .input-with-addon {
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        .error-message {
+            background-color: #fef2f2;
+            color: #dc2626;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            list-style: none;
+            text-align: center;
+            border: 1px solid #fee2e2;
+        }
+
+        /* --- PHẦN CHỌN VAI TRÒ ĐĂNG KÝ (3 Ô CARD) --- */
+        .registration-options {
+            margin-top: 35px;
+            padding-top: 30px;
+            border-top: 1px solid #f1f5f9;
+            text-align: center;
+        }
+
+        .options-title {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .role-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 18px 8px;
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            border-radius: 16px;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+        }
+
+        .role-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        .role-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Màu sắc cho từng vai trò */
+        .role-card:hover .role-icon.blue { background: var(--primary-blue); color: white; }
+        .role-card:hover .role-icon.green { background: #10b981; color: white; }
+        .role-card:hover .role-icon.orange { background: #f59e0b; color: white; }
+
+        .role-icon.blue { background: #eff6ff; color: #3b82f6; }
+        .role-icon.green { background: #f0fdf4; color: #10b981; }
+        .role-icon.orange { background: #fff7ed; color: #f59e0b; }
+
+        .role-name {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .role-desc {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            line-height: 1.3;
+            padding: 0 4px;
+        }
+
+        @media (max-width: 480px) {
+            .role-grid { grid-template-columns: 1fr; }
+            .role-card { flex-direction: row; padding: 15px; gap: 15px; justify-content: flex-start; text-align: left; }
+            .role-icon { margin-bottom: 0; width: 40px; height: 40px; }
+            .role-desc { display: none; } /* Ẩn mô tả trên mobile để gọn hơn */
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <ui:include src="/layout/header.xhtml"/>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <h2>Chào mừng trở lại</h2>
+                <p>Nhập thông tin để tiếp tục hành trình cùng SmartRealty</p>
+            </div>
+
+            <h:form id="loginForm">
+                <h:messages globalOnly="true" styleClass="error-message"/>
+
+                <div class="input-group-custom">
+                    <h:outputLabel for="email" value="Email của bạn" styleClass="input-label"/>
+                    <div class="input-with-icon">
+                        <span class="input-addon"><i class="bi bi-envelope"></i></span>
+                        <h:inputText id="email"
+                                     value="#{userBean.email}"
+                                     p:placeholder="name@example.com"
+                                     required="true"
+                                     requiredMessage="Vui lòng nhập email"
+                                     styleClass="input-style input-with-addon"/>
+                    </div>
+                </div>
+
+                <div class="input-group-custom">
+                    <h:outputLabel for="password" value="Mật khẩu" styleClass="input-label"/>
+                    <div class="input-with-icon">
+                        <span class="input-addon"><i class="bi bi-shield-lock"></i></span>
+                        <h:inputSecret id="password"
+                                       value="#{userBean.password}"
+                                       p:placeholder="••••••••"
+                                       required="true"
+                                       requiredMessage="Vui lòng nhập mật khẩu"
+                                       styleClass="input-style input-with-addon"/>
+                    </div>
+                </div>
+
+              
+
+                <h:commandButton value="Đăng Nhập"
+                                 action="#{userBean.login}"
+                                 styleClass="btn-login"/>
+
+                <div class="registration-options">
+                    <p class="options-title">Bạn mới đến SmartRealty?</p>
+                    
+                    <div class="role-grid">
+                        <h:link outcome="register_user" styleClass="role-card">
+                            <div class="role-icon blue">
+                                <i class="bi bi-person-badge"></i>
+                            </div>
+                            <span class="role-name">Thành viên</span>
+                            <span class="role-desc">Mua &amp; Thuê</span>
+                        </h:link>
+
+                        <h:link outcome="register_agent" styleClass="role-card">
+                            <div class="role-icon green">
+                                <i class="bi bi-briefcase"></i>
+                            </div>
+                            <span class="role-name">Môi giới</span>
+                            <span class="role-desc">Đăng tin bán</span>
+                        </h:link>
+
+                        <h:link outcome="register_enterprise" styleClass="role-card">
+                            <div class="role-icon orange">
+                                <i class="bi bi-building-check"></i>
+                            </div>
+                            <span class="role-name">Đối tác</span>
+                            <span class="role-desc">Doanh nghiệp</span>
+                        </h:link>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>

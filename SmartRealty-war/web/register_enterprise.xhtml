@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://xmlns.jcp.org/jsf/passthrough">
+
+    <h:head>
+        <title>Đăng ký Doanh nghiệp - SmartRealty</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"/>
+
+        <style>
+            :root {
+                /* Thay đổi màu chủ đạo sang Cam */
+                --primary-orange: #f97316;
+                --primary-hover: #ea580c;
+                --bg-light: #f8fafc;
+                --text-dark: #1e293b;
+            }
+
+           body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            font-family: 'Inter', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+        }
+
+            .register-wrapper {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 40px 20px;
+            }
+
+            .register-card {
+                background: white;
+                padding: 40px;
+                border-radius: 24px;
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+                width: 100%;
+                max-width: 800px;
+            }
+
+            .register-header {
+                text-align: center;
+                margin-bottom: 32px;
+            }
+
+            .register-header h2 {
+                font-weight: 800;
+                color: var(--text-dark);
+                letter-spacing: -1px;
+                margin-bottom: 8px;
+            }
+
+            .register-header p {
+                color: #64748b;
+                font-size: 0.95rem;
+            }
+
+            .section-tag {
+                font-size: 0.75rem;
+                background: #fff7ed;
+                color: #f59e0b;
+                padding: 4px 12px;
+                border-radius: 20px;
+                font-weight: 700;
+                display: inline-block;
+                margin-bottom: 12px;
+            }
+
+            .form-section-title {
+                font-size: 0.9rem;
+                font-weight: 700;
+                /* Chuyển màu tiêu đề phân đoạn sang Cam */
+                color: var(--primary-orange);
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin: 25px 0 15px;
+                padding-bottom: 5px;
+                border-bottom: 2px solid #fff7ed;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .input-group-custom {
+                margin-bottom: 18px;
+            }
+
+            .input-label {
+                display: block;
+                font-weight: 600;
+                font-size: 0.85rem;
+                color: #475569;
+                margin-bottom: 8px;
+            }
+
+            .input-style {
+                width: 100%;
+                padding: 11px 16px;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                transition: all 0.2s;
+                font-size: 0.95rem;
+                box-sizing: border-box;
+            }
+
+            .input-style:focus {
+                outline: none;
+                border-color: var(--primary-orange);
+                box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1);
+            }
+
+            .btn-register {
+                width: 100%;
+                padding: 14px;
+                background-color: var(--primary-orange);
+                color: white;
+                border: none;
+                border-radius: 12px;
+                font-weight: 700;
+                font-size: 1rem;
+                margin-top: 20px;
+                transition: all 0.3s;
+                cursor: pointer;
+            }
+
+            .btn-register:hover {
+                background-color: var(--primary-hover);
+                transform: translateY(-1px);
+                box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.3);
+            }
+
+            .error-message {
+                background-color: #fef2f2;
+                color: #dc2626;
+                padding: 12px;
+                border-radius: 10px;
+                font-size: 0.85rem;
+                margin-bottom: 20px;
+                list-style: none;
+                text-align: center;
+            }
+
+            .footer-link {
+                text-align: center;
+                margin-top: 24px;
+                font-size: 0.9rem;
+                color: #64748b;
+            }
+
+            .custom-addon {
+                display: flex;
+                align-items: center;
+                padding: 0 15px;
+                background-color: #f1f5f9;
+                border: 1px solid #e2e8f0;
+                border-right: none;
+                border-radius: 12px 0 0 12px;
+/*                color: var(--primary-orange);*/
+   color: #64748b;
+                font-size: 1.1rem;
+            }
+
+            .input-with-addon {
+                border-top-left-radius: 0 !important;
+                border-bottom-left-radius: 0 !important;
+            }
+
+            .d-flex:focus-within .custom-addon {
+                border-color: var(--primary-orange);
+                background-color: #fff7ed;
+                transition: all 0.2s;
+            }
+
+            .footer-link a {
+                color: var(--primary-orange);
+                text-decoration: none;
+                font-weight: 600;
+            }
+        </style>
+    </h:head>
+
+    <h:body>
+        <ui:include src="/layout/header.xhtml"/> 
+
+        <f:event type="preRenderView" listener="#{userBean.setRole('ENTERPRISE')}" />
+
+        <div class="register-wrapper">
+            <div class="register-card">
+                <div class="register-header">
+                    <span class="section-tag text-uppercase">Dành cho Doanh nghiệp</span>
+                    <h2>Đăng ký Đối tác</h2>
+                    <p>Mở rộng mạng lưới kinh doanh bất động sản của bạn</p>
+                </div>
+
+                <h:form id="registerForm">
+                    <h:messages globalOnly="true" styleClass="error-message"/>
+
+                    <div class="form-section-title">
+                        <i class="bi bi-shield-lock"></i> Thông tin tài khoản
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 input-group-custom">
+                            <h:outputLabel value="Email đăng nhập *" styleClass="input-label"/>
+                            <h:inputText value="#{userBean.email}" required="true" 
+                                         p:placeholder="corporate@company.com"
+                                         requiredMessage="Email không được để trống"
+                                         styleClass="input-style" />
+                        </div>
+                        <div class="col-md-6 input-group-custom">
+                            <h:outputLabel value="Mật khẩu *" styleClass="input-label"/>
+                            <h:inputSecret value="#{userBean.password}" required="true" 
+                                           p:placeholder="••••••••"
+                                           requiredMessage="Mật khẩu không được để trống"
+                                           styleClass="input-style" />
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">
+                        <i class="bi bi-building"></i> Thông tin chi tiết doanh nghiệp
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 input-group-custom">
+                            <h:outputLabel value="Tên người đại diện *" styleClass="input-label"/>
+                            <h:inputText value="#{userBean.fullName}" required="true"
+                                         p:placeholder="Nguyễn Văn A"
+                                         styleClass="input-style" />
+                        </div>
+                        <div class="col-md-6 input-group-custom">
+                            <h:outputLabel value="Số điện thoại liên hệ" styleClass="input-label"/>
+                            <h:inputText value="#{userBean.phone}" p:placeholder="028..." styleClass="input-style" />
+                        </div>
+                        <div class="col-md-6 input-group-custom">
+                            <h:outputLabel value="Tên công ty/văn phòng" styleClass="input-label"/>
+                            <h:inputText value="#{userBean.companyName}" p:placeholder="Công ty BĐS SmartRealty" styleClass="input-style" />
+                        </div>
+                        <div class="col-md-6 input-group-custom">
+                            <h:outputLabel value="Website (nếu có)" styleClass="input-label"/>
+                            <h:inputText value="#{userBean.website}" p:placeholder="https://company.com" styleClass="input-style" />
+                        </div>
+                        <div class="col-md-6 input-group-custom">
+                            <h:outputLabel value="Số năm kinh nghiệm" styleClass="input-label"/>
+                            <h:inputText value="#{userBean.experienceYears}" styleClass="input-style">
+                                <f:passThroughAttribute name="type" value="number"/>
+                            </h:inputText>
+                        </div>
+                        <div class="col-md-6 input-group-custom">
+                            <h:outputLabel value="Giờ làm việc (VD: 08:00 - 18:00)" styleClass="input-label"/>
+                            <h:inputText value="#{userBean.workingHours}" p:placeholder="Thứ 2 - Thứ 7" styleClass="input-style" />
+                        </div>
+                    </div>
+                    <div class="form-section-title">
+                        <i class="bi bi-share"></i> Kết nối &amp; Giới thiệu
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 input-group-custom">
+                            <h:outputLabel value="Facebook cá nhân" styleClass="input-label"/>
+                            <div class="d-flex">
+                                <span class="custom-addon">
+                                    <i class="bi bi-facebook"></i>
+                                </span>
+                                <h:inputText value="#{userBean.facebookUrl}" 
+                                             p:placeholder="facebook.com/..." 
+                                             styleClass="input-style input-with-addon" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 input-group-custom">
+                            <h:outputLabel value="Số Zalo" styleClass="input-label"/>
+                            <div class="d-flex">
+                                <span class="custom-addon">
+                                    <i class="bi bi-chat-dots"></i>
+                                </span>
+                                <h:inputText value="#{userBean.zaloNumber}" 
+                                             p:placeholder="Số điện thoại Zalo" 
+                                             styleClass="input-style input-with-addon" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-group-custom">
+                        <h:outputLabel value="Giới thiệu ngắn về doanh nghiệp" styleClass="input-label"/>
+                        <h:inputTextarea value="#{userBean.bio}" rows="3" 
+                                         p:placeholder="Mô tả lĩnh vực hoạt động, dự án nổi bật..."
+                                         styleClass="input-style" />
+                    </div>
+
+                    <h:commandButton value="Hoàn tất đăng ký Doanh nghiệp"
+                                     action="#{userBean.register}"
+                                     styleClass="btn-register"/>
+
+                    <div class="footer-link">
+                        Đã có tài khoản? <h:link value="Đăng nhập ngay" outcome="/login" />
+                    </div>
+                </h:form>
+            </div>
+        </div>
+    </h:body>
+</html>

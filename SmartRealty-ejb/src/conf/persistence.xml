@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+  <persistence-unit name="SmartRealty-ejbPU" transaction-type="JTA">
+    <jta-data-source>SmartRealtyPU</jta-data-source>
+    <class>Entities.AdPackages</class>
+    <class>Entities.Advertisements</class>
+    <class>Entities.Categories</class>
+    <class>Entities.ContactReplies</class>
+    <class>Entities.Contacts</class>
+    <class>Entities.Features</class>
+    <class>Entities.Feedbacks</class>
+    <class>Entities.Locations</class>
+    <class>Entities.News</class>
+    <class>Entities.Notifications</class>
+    <class>Entities.PostComments</class>
+    <class>Entities.PostLikes</class>
+    <class>Entities.Posts</class>
+    <class>Entities.ProjectImages</class>
+    <class>Entities.Projects</class>
+    <class>Entities.Properties</class>
+    <class>Entities.PropertyAds</class>
+    <class>Entities.PropertyComments</class>
+    <class>Entities.PropertyImages</class>
+    <class>Entities.Reports</class>
+    <class>Entities.Reviews</class>
+    <class>Entities.RolePrices</class>
+    <class>Entities.Transactions</class>
+    <class>Entities.Users</class>
+    <class>Entities.Wiki</class>
+    <exclude-unlisted-classes>false</exclude-unlisted-classes>
+    <properties/>
+  </persistence-unit>
+</persistence>

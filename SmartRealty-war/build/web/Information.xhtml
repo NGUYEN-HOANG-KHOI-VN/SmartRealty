@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:head>
+        <title>Thông tin tài khoản - SmartRealty</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"/>
+        <style>
+            :root {
+                --primary-color: #2563eb;
+                --dark-navy: #1e293b;
+                --soft-bg: #f8fafc;
+            }
+            body {
+                font-family: 'Inter', system-ui, -apple-system, sans-serif;
+                background-color: var(--soft-bg);
+                color: var(--dark-navy);
+            }
+            .profile-header {
+                background: linear-gradient(135deg, var(--dark-navy) 0%, #334155 100%);
+                padding: 80px 0 140px;
+                color: white;
+                margin-bottom: -100px;
+            }
+            .profile-card {
+                border: none;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+                overflow: hidden;
+                background: white;
+            }
+            .avatar-container {
+                position: relative;
+                width: 150px;
+                height: 150px;
+                margin: -75px auto 20px;
+            }
+            .profile-avatar {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 5px solid white;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+            .status-badge {
+                position: absolute;
+                bottom: 10px;
+                right: 10px;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                border: 3px solid white;
+            }
+            .info-label {
+                font-weight: 600;
+                color: #64748b;
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            .info-value {
+                font-weight: 500;
+                color: var(--dark-navy);
+                margin-bottom: 1rem;
+            }
+            .wallet-card {
+                background: linear-gradient(45deg, #2563eb, #3b82f6);
+                color: white;
+                border-radius: 15px;
+                padding: 20px;
+            }
+            .social-link {
+                width: 40px;
+                height: 40px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 10px;
+                background: #f1f5f9;
+                color: var(--dark-navy);
+                transition: all 0.3s;
+                margin-right: 10px;
+            }
+            .social-link:hover {
+                background: var(--primary-color);
+                color: white;
+                transform: translateY(-3px);
+            }
+        </style>
+    </h:head>
+
+    <h:body>
+        <ui:include src="/layout/header.xhtml"/>
+
+        <div class="profile-header text-center">
+            <div class="container">
+                <h1 class="fw-bold">Hồ Sơ Cá Nhân</h1>
+                <p class="opacity-75">Quản lý thông tin và theo dõi hoạt động của bạn</p>
+            </div>
+        </div>
+
+        <div class="container pb-5">
+            <h:panelGroup rendered="#{empty userBean.currentUser}">
+                <div class="alert alert-warning">Vui lòng đăng nhập để xem thông tin.</div>
+            </h:panelGroup>
+
+            <h:panelGroup rendered="#{not empty userBean.currentUser}" layout="block" styleClass="row">
+
+                <div class="col-lg-4">
+                    <div class="card profile-card mb-4">
+                        <div class="card-body text-center pt-0">
+
+                            <div class="avatar-container">
+                                <h:graphicImage
+                                    value="#{not empty userBean.currentUser.avatar 
+                                             ? userBean.currentUser.avatar 
+                                             : 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'}"
+                                    styleClass="profile-avatar" />
+
+                                <div class="status-badge #{userBean.currentUser.isActive ? 'bg-success' : 'bg-danger'}"></div>
+                            </div>
+
+                            <h4 class="fw-bold mb-1">#{userBean.currentUser.fullName}</h4>
+                            <span class="badge bg-primary-subtle text-primary mb-3">
+                                #{userBean.currentUser.role}
+                            </span>
+
+                            <div class="wallet-card text-start mb-3">
+                                <div class="small opacity-75">Số dư ví</div>
+                                <h3 class="fw-bold mb-0">
+                                    <h:outputText value="#{userBean.currentUser.walletBalance}">
+                                        <f:convertNumber type="currency" currencySymbol="VNĐ"/>
+                                    </h:outputText>
+                                </h3>
+                            </div>
+
+                            <div class="d-flex justify-content-center mt-3">
+                                <h:outputLink value="#{userBean.currentUser.facebookUrl}"
+                                              styleClass="social-link"
+                                              rendered="#{not empty userBean.currentUser.facebookUrl}">
+                                    <i class="bi bi-facebook"></i>
+                                </h:outputLink>
+
+                                <h:outputLink value="https://zalo.me/#{userBean.currentUser.zaloNumber}"
+                                              styleClass="social-link"
+                                              rendered="#{not empty userBean.currentUser.zaloNumber}">
+                                    <i class="bi bi-chat-dots"></i>
+                                </h:outputLink>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="card profile-card">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 fw-bold">
+                                <i class="bi bi-person-lines-fill me-2 text-primary"></i>
+                                Thông tin chi tiết
+                            </h5>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p class="info-label"><i class="bi bi-envelope me-1"></i> Email</p>
+                                    <p class="info-value">#{userBean.currentUser.email}</p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <p class="info-label"><i class="bi bi-telephone me-1"></i> Số điện thoại</p>
+                                    <p class="info-value">#{not empty userBean.currentUser.phone ? userBean.currentUser.phone : 'Chưa cập nhật'}</p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <p class="info-label"><i class="bi bi-calendar-event me-1"></i> Ngày sinh</p>
+                                    <p class="info-value">
+                                        <h:outputText value="#{userBean.currentUser.dateOfBirth}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                        </h:outputText>
+                                        <h:outputText value="Chưa cập nhật" rendered="#{empty userBean.currentUser.dateOfBirth}"/>
+                                    </p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <p class="info-label"><i class="bi bi-award me-1"></i> Kinh nghiệm</p>
+                                    <p class="info-value">
+                                        #{userBean.currentUser.experienceYears} năm làm việc
+                                    </p>
+                                </div>
+
+                                <hr class="my-3 opacity-25"/>
+
+                                <div class="col-md-6">
+                                    <p class="info-label"><i class="bi bi-building me-1"></i> Công ty</p>
+                                    <p class="info-value">#{not empty userBean.currentUser.companyName ? userBean.currentUser.companyName : 'Cá nhân'}</p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <p class="info-label"><i class="bi bi-clock me-1"></i> Giờ làm việc</p>
+                                    <p class="info-value">#{not empty userBean.currentUser.workingHours ? userBean.currentUser.workingHours : 'Chưa cập nhật'}</p>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <p class="info-label"><i class="bi bi-globe me-1"></i> Website công ty / cá nhân</p>
+                                    <p class="info-value">
+                                        <h:outputLink value="#{userBean.currentUser.website}" target="_blank" rendered="#{not empty userBean.currentUser.website}">
+                                            #{userBean.currentUser.website}
+                                        </h:outputLink>
+                                        <h:outputText value="Chưa cập nhật" rendered="#{empty userBean.currentUser.website}"/>
+                                    </p>
+                                </div>
+
+                                <hr class="my-3 opacity-25"/>
+
+                                <div class="col-md-12">
+                                    <p class="info-label"><i class="bi bi-person-badge me-1"></i> Giới thiệu bản thân</p>
+                                    <p class="info-value text-muted" style="line-height: 1.6;">
+                                        #{not empty userBean.currentUser.bio ? userBean.currentUser.bio : 'Chưa có thông tin giới thiệu.'}
+                                    </p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <p class="info-label">Ngày tham gia</p>
+                                    <p class="info-value">
+                                        <h:outputText value="#{userBean.currentUser.createdAt}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                        </h:outputText>
+                                    </p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <p class="info-label">Trạng thái xác minh</p>
+                                    <p class="info-value">
+                                        <h:panelGroup rendered="#{userBean.currentUser.isActive}">
+                                            <span class="text-success"><i class="bi bi-check-circle-fill"></i> Đã kích hoạt</span>
+                                        </h:panelGroup>
+                                        <h:panelGroup rendered="#{!userBean.currentUser.isActive}">
+                                            <span class="text-danger"><i class="bi bi-x-circle-fill"></i> Đang bị khóa</span>
+                                        </h:panelGroup>
+                                    </p>
+                                </div>
+                                <hr class="my-3 opacity-25"/>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p class="info-label"><i class="bi bi-facebook me-1"></i> Facebook</p>
+                                        <p class="info-value">
+                                            <h:outputLink value="#{userBean.currentUser.facebookUrl}" target="_blank" 
+                                                          rendered="#{not empty userBean.currentUser.facebookUrl}"
+                                                          style="text-decoration: none; word-break: break-all;">
+                                                #{userBean.currentUser.facebookUrl} <i class="bi bi-box-arrow-up-right small ms-1"></i>
+                                            </h:outputLink>
+                                            <h:outputText value="Chưa cập nhật" rendered="#{empty userBean.currentUser.facebookUrl}"/>
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p class="info-label"><i class="bi bi-chat-dots me-1"></i> Zalo</p>
+                                        <p class="info-value">
+                                            <h:outputLink value="https://zalo.me/#{userBean.currentUser.zaloNumber}" target="_blank"
+                                                          rendered="#{not empty userBean.currentUser.zaloNumber}"
+                                                          style="text-decoration: none;">
+                                                <span class="text-info">#{userBean.currentUser.zaloNumber}</span>
+                                            </h:outputLink>
+                                            <h:outputText value="Chưa cập nhật" rendered="#{empty userBean.currentUser.zaloNumber}"/>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <!--                                <h:link outcome="edit_profile" styleClass="btn btn-primary rounded-pill px-4 me-2">
+                                                                    <i class="bi bi-pencil-square me-2"></i> Chỉnh sửa hồ sơ
+                                                                </h:link>-->
+
+                                <h:link outcome="/index?faces-redirect=true" styleClass="btn btn-outline-secondary rounded-pill px-4">
+                                    Quay lại trang chủ
+                                </h:link>
+                            </div>
+                        </div>
+
+                        <!--                        <div class="mt-4">
+                                                                                <h:link outcome="edit_profile"
+                                                                                        styleClass="btn btn-primary rounded-pill px-4 me-2">
+                                                                                    <i class="bi bi-pencil-square me-2"></i>
+                                                                                    Chỉnh sửa hồ sơ
+                                                                                </h:link>
+                        
+                                                    <h:link outcome="/index?faces-redirect=true"
+                                                            styleClass="btn btn-outline-secondary rounded-pill px-4">
+                                                        Quay lại trang chủ
+                                                    </h:link>
+                                                </div>
+                        -->                    </div>
+                </div>
+            </h:panelGroup>
+        </div>
+    </h:body>
+</html>

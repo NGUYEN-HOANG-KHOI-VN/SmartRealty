@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://xmlns.jcp.org/jsf/passthrough">
+
+<h:head>
+    <title>Đăng ký Người mua - SmartRealty</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"/>
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-light: #eff6ff;
+            --primary-hover: #1d4ed8;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+        }
+
+        .register-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .register-card {
+            background: white;
+            padding: 45px;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-tag {
+            font-size: 0.75rem;
+            background: var(--primary-light);
+            color: var(--primary-blue);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .register-header h2 {
+            font-weight: 800;
+            color: var(--text-dark);
+            font-size: 1.85rem;
+            margin-bottom: 10px;
+        }
+
+        /* Phân chia khu vực giống trang Enterprise */
+        .form-section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 30px 0 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group-custom {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .input-style {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            background-color: #fff;
+        }
+
+        .input-style:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Input group with icon/addon */
+        .input-with-icon {
+            display: flex;
+        }
+
+        .input-addon {
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            background-color: #f1f5f9;
+            border: 1px solid var(--border-color);
+            border-right: none;
+            border-radius: 12px 0 0 12px;
+            color: #64748b;
+        }
+
+        .input-with-addon {
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-register:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        .error-message {
+            background-color: #fef2f2;
+            color: #dc2626;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            list-style: none;
+            text-align: center;
+            border: 1px solid #fee2e2;
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        .footer-link a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <ui:include src="/layout/header.xhtml"/> 
+    
+    <f:event type="preRenderView" listener="#{userBean.setRole('BUYER')}" />
+
+    <div class="register-wrapper">
+        <div class="register-card">
+            <div class="register-header">
+                <span class="section-tag">Dành cho cá nhân</span>
+                <h2>Tạo tài khoản mới</h2>
+                <p class="text-muted">Tham gia cùng hàng ngàn khách hàng tìm kiếm nơi an cư lý tưởng</p>
+            </div>
+
+            <h:form id="buyerForm">
+                <h:messages globalOnly="true" styleClass="error-message"/>
+
+                <div class="form-section-title">
+                    <i class="bi bi-person-badge"></i> Thông tin tài khoản
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 input-group-custom">
+                        <h:outputLabel value="Họ và Tên *" styleClass="input-label"/>
+                        <h:inputText value="#{userBean.fullName}" 
+                                     p:placeholder="Nguyễn Văn A"
+                                     required="true" 
+                                     requiredMessage="Vui lòng nhập họ tên" 
+                                     styleClass="input-style" />
+                    </div>
+
+                    <div class="col-md-6 input-group-custom">
+                        <h:outputLabel value="Email *" styleClass="input-label"/>
+                        <h:inputText value="#{userBean.email}" 
+                                     p:placeholder="name@example.com"
+                                     required="true" 
+                                     requiredMessage="Vui lòng nhập email" 
+                                     styleClass="input-style" />
+                    </div>
+
+                    <div class="col-md-6 input-group-custom">
+                        <h:outputLabel value="Mật khẩu *" styleClass="input-label"/>
+                        <h:inputSecret value="#{userBean.password}" 
+                                       p:placeholder="••••••••"
+                                       required="true" 
+                                       styleClass="input-style" />
+                    </div>
+
+                    <div class="col-md-6 input-group-custom">
+                        <h:outputLabel value="Xác nhận mật khẩu *" styleClass="input-label"/>
+                        <h:inputSecret p:placeholder="••••••••"
+                                       styleClass="input-style" />
+                    </div>
+                </div>
+
+                <div class="form-section-title">
+                    <i class="bi bi-geo-alt"></i> Thông tin liên hệ &amp; Nhu cầu
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 input-group-custom">
+                        <h:outputLabel value="Số điện thoại" styleClass="input-label"/>
+                        <div class="input-with-icon">
+                            <span class="input-addon"><i class="bi bi-telephone"></i></span>
+                            <h:inputText value="#{userBean.phone}" 
+                                         p:placeholder="09xx xxx xxx"
+                                         styleClass="input-style input-with-addon" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 input-group-custom">
+                        <h:outputLabel value="Khu vực quan tâm" styleClass="input-label"/>
+                        <div class="input-with-icon">
+                            <span class="input-addon"><i class="bi bi-map"></i></span>
+                            <h:inputText p:placeholder="Ví dụ: TP. Hồ Chí Minh, Hà Nội"
+                                         styleClass="input-style input-with-addon" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 input-group-custom">
+                        <h:outputLabel value="Mô tả nhu cầu tìm kiếm (Tùy chọn)" styleClass="input-label"/>
+                        <h:inputTextarea value="#{userBean.bio}" 
+                                         p:placeholder="Hãy chia sẻ về loại hình BĐS bạn đang quan tâm (VD: Căn hộ 2PN, Nhà phố liền kề...)"
+                                         rows="3" 
+                                         styleClass="input-style" />
+                    </div>
+                </div>
+
+                <h:commandButton value="Đăng Ký Tài Khoản"
+                                 action="#{userBean.register}"
+                                 styleClass="btn-register"/>
+
+                <div class="footer-link">
+                    Đã có tài khoản? <h:link value="Đăng nhập tại đây" outcome="/login" />
+                </div>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>
